@@ -182,11 +182,6 @@
             color: #1e293b;
         }
 
-        .input-group input:focus, .input-group select:focus {
-            border-color: #0ea5e9;
-            background: rgba(14, 165, 233, 0.02);
-        }
-
         .textarea-input {
             width: 100%;
             height: 150px;
@@ -199,24 +194,14 @@
             resize: none;
             font-size: 1rem;
             line-height: 1.6;
-            background: #fcfcfc;
-        }
-
-        .textarea-input:focus {
-            border-color: #0ea5e9;
-            border-style: solid;
-            background: white;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         }
 
         .footer {
             padding: 40px;
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
             background: #f8fafc;
-            gap: 20px;
         }
 
         .total-score {
@@ -227,7 +212,6 @@
             font-weight: 700;
             color: #0369a1;
             font-size: 1.25rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         }
 
         .action-btn {
@@ -237,13 +221,6 @@
             border-radius: 14px;
             font-weight: 700;
             transition: all 0.3s;
-            box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.3);
-        }
-
-        .action-btn:hover {
-            background: #0284c7;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.4);
         }
 
         #toast {
@@ -256,307 +233,153 @@
             padding: 14px 28px;
             border-radius: 50px;
             opacity: 0;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s;
             pointer-events: none;
             z-index: 100;
-            font-weight: 500;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
-        }
-
-        @media (max-width: 640px) {
-            .sheet-container { border-radius: 0; }
-            .section { padding: 25px; }
-            .info-grid { padding: 25px; }
-            .header { padding: 40px 15px; }
-            .rating-point { width: 42px; height: 42px; font-size: 0.95rem; }
         }
 
         @media print {
-            body { background: white; padding: 0; }
-            .sheet-container { box-shadow: none; border: 1px solid #eee; border-radius: 0; }
-            .header { background: #0ea5e9 !important; -webkit-print-color-adjust: exact; }
             .btn-group, .action-btn { display: none; }
-            .rating-point.selected { background: #0ea5e9 !important; -webkit-print-color-adjust: exact; }
         }
     </style>
 </head>
 <body>
 
     <div class="sheet-container">
-        <!-- ヘッダー -->
         <header class="header">
             <div class="btn-group">
                 <button class="nav-btn" onclick="saveData()">保存</button>
                 <button class="nav-btn" onclick="clearAll()">リセット</button>
             </div>
-            <h1 class="text-3xl font-bold mb-3 tracking-tight">紡ごう！あなただけの東海大相模ストーリー</h1>
-            <p class="opacity-90 font-medium text-lg">面接評価・フィードバックシート</p>
+            <h1 class="text-3xl font-bold mb-3">紡ごう！あなただけの東海大相模ストーリー</h1>
+            <p class="opacity-90 font-medium">面接評価・フィードバックシート</p>
         </header>
 
-        <!-- 基本情報入力エリア -->
         <section class="info-grid">
+            <div class="input-group"><label>実施日</label><input type="date" id="evalDate"></div>
             <div class="input-group">
-                <label for="evalDate">実施日</label>
-                <input type="date" id="evalDate">
+                <label>クラス</label>
+                <select id="classNumber"><option value="">選択</option></select>
             </div>
             <div class="input-group">
-                <label for="classNumber">クラス</label>
-                <select id="classNumber">
-                    <option value="">選択してください</option>
-                </select>
+                <label>出席番号</label>
+                <select id="attendanceNumber"><option value="">選択</option></select>
             </div>
-            <div class="input-group">
-                <label for="attendanceNumber">出席番号</label>
-                <select id="attendanceNumber">
-                    <option value="">選択してください</option>
-                </select>
-            </div>
-            <div class="input-group">
-                <label for="studentName">評価対象者氏名</label>
-                <input type="text" id="studentName" placeholder="氏名を記入">
-            </div>
-            <div class="input-group">
-                <label for="evaluatorName">評価者（校長先生）</label>
-                <input type="text" id="evaluatorName" placeholder="お名前を記入">
-            </div>
+            <div class="input-group"><label>氏名</label><input type="text" id="studentName"></div>
+            <div class="input-group"><label>評価者</label><input type="text" id="evaluatorName"></div>
         </section>
 
         <!-- 評価項目1 -->
         <section class="section" data-item="1">
             <h2 class="section-title">1. 東海大相模での経験を盛り込んでいるか</h2>
-            <p class="description">学校生活、行事、部活動、学習など、東海大相模ならではの具体的なエピソードが自分の言葉で語られているかを評価します。</p>
-            
             <div class="rating-line">
-                <div class="rating-point" data-val="1" onclick="selectScore(1, 1)">1</div>
-                <div class="rating-point" data-val="2" onclick="selectScore(1, 2)">2</div>
-                <div class="rating-point" data-val="3" onclick="selectScore(1, 3)">3</div>
-                <div class="rating-point" data-val="4" onclick="selectScore(1, 4)">4</div>
-                <div class="rating-point" data-val="5" onclick="selectScore(1, 5)">5</div>
-            </div>
-            <div class="rating-labels">
-                <span>不十分</span>
-                <span>標準</span>
-                <span>大変優れている</span>
+                <div class="rating-point" onclick="selectScore(1, 1)">1</div>
+                <div class="rating-point" onclick="selectScore(1, 2)">2</div>
+                <div class="rating-point" onclick="selectScore(1, 3)">3</div>
+                <div class="rating-point" onclick="selectScore(1, 4)">4</div>
+                <div class="rating-point" onclick="selectScore(1, 5)">5</div>
             </div>
         </section>
 
         <!-- 評価項目2 -->
         <section class="section" data-item="2">
-            <h2 class="section-title">2. 東海大相模での経験に基づき将来のビジョンは明確か</h2>
-            <p class="description">過去の経験がどのように将来の目標や夢、志に繋がっているか。その一貫性と明確さを評価します。</p>
-            
+            <h2 class="section-title">2. 将来のビジョンは明確か</h2>
             <div class="rating-line">
-                <div class="rating-point" data-val="1" onclick="selectScore(2, 1)">1</div>
-                <div class="rating-point" data-val="2" onclick="selectScore(2, 2)">2</div>
-                <div class="rating-point" data-val="3" onclick="selectScore(2, 3)">3</div>
-                <div class="rating-point" data-val="4" onclick="selectScore(2, 4)">4</div>
-                <div class="rating-point" data-val="5" onclick="selectScore(2, 5)">5</div>
-            </div>
-            <div class="rating-labels">
-                <span>不十分</span>
-                <span>標準</span>
-                <span>大変優れている</span>
+                <div class="rating-point" onclick="selectScore(2, 1)">1</div>
+                <div class="rating-point" onclick="selectScore(2, 2)">2</div>
+                <div class="rating-point" onclick="selectScore(2, 3)">3</div>
+                <div class="rating-point" onclick="selectScore(2, 4)">4</div>
+                <div class="rating-point" onclick="selectScore(2, 5)">5</div>
             </div>
         </section>
 
         <!-- 評価項目3 -->
         <section class="section" data-item="3">
             <h2 class="section-title">3. プレゼンテーション能力</h2>
-            <p class="description">声の大きさ、言葉遣いの適切さに加え、「伝えたい！」という強い気持ちや熱意が感じられるかを総合的に評価します。</p>
-            
             <div class="rating-line">
-                <div class="rating-point" data-val="1" onclick="selectScore(3, 1)">1</div>
-                <div class="rating-point" data-val="2" onclick="selectScore(3, 2)">2</div>
-                <div class="rating-point" data-val="3" onclick="selectScore(3, 3)">3</div>
-                <div class="rating-point" data-val="4" onclick="selectScore(3, 4)">4</div>
-                <div class="rating-point" data-val="5" onclick="selectScore(3, 5)">5</div>
-            </div>
-            <div class="rating-labels">
-                <span>不十分</span>
-                <span>標準</span>
-                <span>大変優れている</span>
+                <div class="rating-point" onclick="selectScore(3, 1)">1</div>
+                <div class="rating-point" onclick="selectScore(3, 2)">2</div>
+                <div class="rating-point" onclick="selectScore(3, 3)">3</div>
+                <div class="rating-point" onclick="selectScore(3, 4)">4</div>
+                <div class="rating-point" onclick="selectScore(3, 5)">5</div>
             </div>
         </section>
 
-        <!-- メッセージ・総評エリア -->
         <section class="p-10">
-            <h2 class="section-title">校長先生からのメッセージ・総評</h2>
-            <textarea id="comment" class="textarea-input" placeholder="生徒の強みや、これからの活躍に期待することを温かい言葉で記入してください。"></textarea>
+            <h2 class="section-title">校長先生からのメッセージ</h2>
+            <textarea id="comment" class="textarea-input" placeholder="温かいフィードバックを記入してください。"></textarea>
         </section>
 
-        <!-- フッター/アクション -->
         <footer class="footer">
-            <div class="total-score" id="totalScoreContainer">
-                合計：<span id="totalScore">0</span> / 15 点
-            </div>
-            <button class="action-btn" onclick="copyToClipboard()">
-                結果をテキストでコピー
-            </button>
+            <div class="total-score">合計：<span id="totalScore">0</span> / 15 点</div>
+            <button class="action-btn" onclick="copyToClipboard()">テキストをコピー</button>
         </footer>
     </div>
 
-    <!-- トースト通知 -->
     <div id="toast">保存しました</div>
 
     <script>
         let scores = { 1: 0, 2: 0, 3: 0 };
 
-        // アプリケーションの初期化
         window.onload = () => {
-            initDropdowns();
-            initDate();
+            const cls = document.getElementById('classNumber');
+            for(let i=1; i<=12; i++) cls.add(new Option(`${i}組`, `${i}組`));
+            const att = document.getElementById('attendanceNumber');
+            for(let i=1; i<=50; i++) att.add(new Option(`${i}番`, `${i}番`));
+            document.getElementById('evalDate').value = new Date().toISOString().split('T')[0];
             loadSavedData();
         };
 
-        // クラスと出席番号のプルダウン生成
-        function initDropdowns() {
-            const classSelect = document.getElementById('classNumber');
-            for(let i = 1; i <= 12; i++) {
-                const opt = document.createElement('option');
-                opt.value = `${i}組`;
-                opt.text = `${i}組`;
-                classSelect.add(opt);
-            }
-
-            const attendanceSelect = document.getElementById('attendanceNumber');
-            for(let i = 1; i <= 50; i++) {
-                const opt = document.createElement('option');
-                opt.value = `${i}番`;
-                opt.text = `${i}番`;
-                attendanceSelect.add(opt);
-            }
-        }
-
-        // 今日の日付をセット
-        function initDate() {
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('evalDate').value = today;
-        }
-
-        // 評価の選択（トグル対応）
-        function selectScore(itemNum, score) {
-            const section = document.querySelector(`.section[data-item="${itemNum}"]`);
+        function selectScore(item, val) {
+            const section = document.querySelector(`.section[data-item="${item}"]`);
             const points = section.querySelectorAll('.rating-point');
-            const targetPoint = points[score - 1];
-
-            const isAlreadySelected = targetPoint.classList.contains('selected');
-
-            // すべて解除
+            const target = points[val-1];
+            const active = target.classList.contains('selected');
             points.forEach(p => p.classList.remove('selected'));
-
-            if (isAlreadySelected) {
-                scores[itemNum] = 0;
-            } else {
-                targetPoint.classList.add('selected');
-                scores[itemNum] = score;
-            }
-            
+            if(active) { scores[item] = 0; }
+            else { target.classList.add('selected'); scores[item] = val; }
             updateTotal();
         }
 
-        // 合計点の更新
         function updateTotal() {
-            const total = scores[1] + scores[2] + scores[3];
-            document.getElementById('totalScore').innerText = total;
+            document.getElementById('totalScore').innerText = scores[1] + scores[2] + scores[3];
         }
 
-        // 全リセット
-        function clearAll() {
-            if(!confirm("入力をすべてリセットしてもよろしいですか？")) return;
-            scores = { 1: 0, 2: 0, 3: 0 };
-            document.querySelectorAll('.rating-point').forEach(p => p.classList.remove('selected'));
-            document.getElementById('studentName').value = '';
-            document.getElementById('classNumber').value = '';
-            document.getElementById('attendanceNumber').value = '';
-            document.getElementById('comment').value = '';
-            updateTotal();
-            localStorage.removeItem('sagami_app_data');
-            showToast("リセットしました");
-        }
-
-        // データのローカル保存
         function saveData() {
-            const data = {
-                scores,
-                classNumber: document.getElementById('classNumber').value,
-                attendanceNumber: document.getElementById('attendanceNumber').value,
-                studentName: document.getElementById('studentName').value,
-                evaluatorName: document.getElementById('evaluatorName').value,
-                evalDate: document.getElementById('evalDate').value,
-                comment: document.getElementById('comment').value
-            };
-            localStorage.setItem('sagami_app_data', JSON.stringify(data));
-            showToast("ブラウザに保存しました");
+            const data = { scores, c: document.getElementById('classNumber').value, a: document.getElementById('attendanceNumber').value, n: document.getElementById('studentName').value, e: document.getElementById('evaluatorName').value, d: document.getElementById('evalDate').value, m: document.getElementById('comment').value };
+            localStorage.setItem('sagami_eval', JSON.stringify(data));
+            showToast("保存しました");
         }
 
-        // 保存データの復元
         function loadSavedData() {
-            const raw = localStorage.getItem('sagami_app_data');
-            if (!raw) return;
+            const raw = localStorage.getItem('sagami_eval');
+            if(!raw) return;
             const data = JSON.parse(raw);
-            
-            if (data.scores) {
-                Object.keys(data.scores).forEach(itemNum => {
-                    const score = data.scores[itemNum];
-                    if (score > 0) {
-                        const section = document.querySelector(`.section[data-item="${itemNum}"]`);
-                        if (section) {
-                            const points = section.querySelectorAll('.rating-point');
-                            if (points[score - 1]) points[score - 1].classList.add('selected');
-                            scores[itemNum] = score;
-                        }
-                    }
-                });
-            }
-            document.getElementById('classNumber').value = data.classNumber || '';
-            document.getElementById('attendanceNumber').value = data.attendanceNumber || '';
-            document.getElementById('studentName').value = data.studentName || '';
-            document.getElementById('evaluatorName').value = data.evaluatorName || '';
-            document.getElementById('evalDate').value = data.evalDate || document.getElementById('evalDate').value;
-            document.getElementById('comment').value = data.comment || '';
+            scores = data.scores || {1:0,2:0,3:0};
+            Object.keys(scores).forEach(i => {
+                if(scores[i] > 0) document.querySelector(`.section[data-item="${i}"] .rating-point:nth-child(${scores[i]})`).classList.add('selected');
+            });
+            document.getElementById('classNumber').value = data.c || '';
+            document.getElementById('attendanceNumber').value = data.a || '';
+            document.getElementById('studentName').value = data.n || '';
+            document.getElementById('evaluatorName').value = data.e || '';
+            document.getElementById('comment').value = data.m || '';
             updateTotal();
         }
 
-        // 結果をクリップボードにコピー
-        function copyToClipboard() {
-            const total = scores[1] + scores[2] + scores[3];
-            const cls = document.getElementById('classNumber').value;
-            const att = document.getElementById('attendanceNumber').value;
-            const name = document.getElementById('studentName').value;
-            const text = `
-【面接評価結果 - 東海大相模ストーリー】
-実施日: ${document.getElementById('evalDate').value}
-対象: ${cls || '--組'} ${att || '--番'} ${name || '氏名未記入'}
-評価者: ${document.getElementById('evaluatorName').value || '未記入'}
-------------------------------------------
-1. 経験の盛り込み: ${scores[1]} / 5点
-2. 将来のビジョン: ${scores[2]} / 5点
-3. 表現力・熱意  : ${scores[3]} / 5点
-合計得点: ${total} / 15点
-------------------------------------------
-【メッセージ・総評】
-${document.getElementById('comment').value || '特になし'}
-            `.trim();
-
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast("クリップボードにコピーしました");
+        function clearAll() {
+            if(confirm("リセットしますか？")) { localStorage.removeItem('sagami_eval'); location.reload(); }
         }
 
-        // 通知の表示
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.innerText = msg;
-            toast.style.opacity = '1';
-            toast.style.bottom = '40px';
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.bottom = '30px';
-            }, 2500);
+        function copyToClipboard() {
+            const text = `【評価結果】合計:${scores[1]+scores[2]+scores[3]}点\n1:${scores[1]} 2:${scores[2]} 3:${scores[3]}\nコメント:${document.getElementById('comment').value}`;
+            const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+            showToast("コピーしました");
+        }
+
+        function showToast(m) {
+            const t = document.getElementById('toast'); t.innerText = m; t.style.opacity = '1';
+            setTimeout(() => t.style.opacity = '0', 2000);
         }
     </script>
 </body>
