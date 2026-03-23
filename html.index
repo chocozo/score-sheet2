@@ -13,21 +13,22 @@
             background-color: #f0f9ff;
             color: #334155;
             padding: 20px;
+            min-height: 100vh;
         }
         
         .sheet-container {
             max-width: 800px;
             margin: 0 auto;
             background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
             overflow: hidden;
-            border: 2px solid #e0f2fe;
+            border: 1px solid #e2e8f0;
         }
 
         .header {
-            background: linear-gradient(135deg, #0ea5e9 0%, #2dd4bf 100%);
-            padding: 40px 20px;
+            background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+            padding: 50px 20px;
             text-align: center;
             color: white;
             position: relative;
@@ -38,55 +39,56 @@
             top: 20px;
             right: 20px;
             display: flex;
-            gap: 8px;
+            gap: 10px;
         }
 
         .nav-btn {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.15);
             color: white;
-            padding: 6px 14px;
+            padding: 8px 16px;
             border-radius: 50px;
-            font-size: 0.75rem;
-            backdrop-filter: blur(4px);
+            font-size: 0.85rem;
+            backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.3);
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
             cursor: pointer;
+            font-weight: 700;
         }
 
         .nav-btn:hover {
-            background: rgba(255, 255, 255, 0.4);
-            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
         }
 
         .section {
-            padding: 30px;
+            padding: 40px;
             border-bottom: 1px solid #f1f5f9;
         }
 
         .section-title {
             display: flex;
             align-items: center;
-            font-size: 1.25rem;
+            font-size: 1.35rem;
             font-weight: 700;
             color: #0c4a6e;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .section-title::before {
             content: "";
             display: inline-block;
-            width: 8px;
-            height: 24px;
+            width: 6px;
+            height: 28px;
             background: #2dd4bf;
-            margin-right: 12px;
-            border-radius: 4px;
+            margin-right: 15px;
+            border-radius: 10px;
         }
 
         .description {
-            font-size: 0.95rem;
-            color: #64748b;
-            margin-bottom: 20px;
-            line-height: 1.6;
+            font-size: 1rem;
+            color: #475569;
+            margin-bottom: 25px;
+            line-height: 1.7;
         }
 
         .rating-line {
@@ -94,7 +96,7 @@
             justify-content: space-between;
             align-items: center;
             position: relative;
-            margin: 40px 10px 10px 10px;
+            margin: 45px 15px 15px 15px;
         }
 
         .rating-line::before {
@@ -103,17 +105,18 @@
             top: 50%;
             left: 0;
             right: 0;
-            height: 4px;
-            background: #e2e8f0;
+            height: 6px;
+            background: #f1f5f9;
             transform: translateY(-50%);
             z-index: 1;
+            border-radius: 10px;
         }
 
         .rating-point {
             position: relative;
             z-index: 2;
-            width: 44px;
-            height: 44px;
+            width: 50px;
+            height: 50px;
             background: white;
             border: 3px solid #e2e8f0;
             border-radius: 50%;
@@ -121,127 +124,159 @@
             justify-content: center;
             align-items: center;
             font-weight: 700;
+            font-size: 1.1rem;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             user-select: none;
+            color: #64748b;
+        }
+
+        .rating-point:hover {
+            border-color: #0ea5e9;
+            color: #0ea5e9;
+            transform: translateY(-2px);
         }
 
         .rating-point.selected {
             background: #0ea5e9;
             border-color: #0ea5e9;
             color: white;
-            transform: scale(1.2);
-            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);
+            transform: scale(1.25);
+            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.4);
         }
 
         .rating-labels {
             display: flex;
             justify-content: space-between;
-            margin-top: 15px;
-            font-size: 0.8rem;
+            margin-top: 20px;
+            font-size: 0.85rem;
             color: #94a3b8;
+            font-weight: 500;
         }
 
         .info-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-            padding: 25px 30px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            padding: 35px 40px;
             background: #f8fafc;
         }
 
         .input-group label {
             display: block;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             font-weight: 700;
-            color: #64748b;
-            margin-bottom: 5px;
+            color: #475569;
+            margin-bottom: 8px;
         }
 
         .input-group input, .input-group select {
             width: 100%;
-            padding: 8px 0;
+            padding: 10px 0;
             border: none;
             border-bottom: 2px solid #cbd5e1;
             background: transparent;
             outline: none;
-            transition: border-color 0.3s;
-            appearance: none;
+            transition: all 0.3s;
+            font-size: 1rem;
+            color: #1e293b;
         }
 
         .input-group input:focus, .input-group select:focus {
             border-color: #0ea5e9;
+            background: rgba(14, 165, 233, 0.02);
         }
 
         .textarea-input {
             width: 100%;
-            height: 120px;
+            height: 150px;
             border: 2px dashed #e2e8f0;
-            border-radius: 12px;
-            padding: 15px;
+            border-radius: 16px;
+            padding: 20px;
             color: #334155;
             outline: none;
-            transition: border-color 0.3s;
+            transition: all 0.3s;
             resize: none;
+            font-size: 1rem;
+            line-height: 1.6;
+            background: #fcfcfc;
         }
 
         .textarea-input:focus {
-            border-color: #2dd4bf;
+            border-color: #0ea5e9;
             border-style: solid;
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         }
 
         .footer {
-            padding: 30px;
+            padding: 40px;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
             background: #f8fafc;
+            gap: 20px;
         }
 
         .total-score {
-            padding: 12px 30px;
+            padding: 15px 35px;
             background: white;
             border: 2px solid #0ea5e9;
             border-radius: 50px;
             font-weight: 700;
             color: #0369a1;
-            transition: all 0.3s ease;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         }
 
         .action-btn {
             background: #0ea5e9;
             color: white;
-            padding: 12px 24px;
-            border-radius: 12px;
+            padding: 14px 28px;
+            border-radius: 14px;
             font-weight: 700;
             transition: all 0.3s;
+            box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.3);
         }
 
         .action-btn:hover {
             background: #0284c7;
             transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.4);
         }
 
         #toast {
             position: fixed;
-            bottom: 20px;
+            bottom: 30px;
             left: 50%;
             transform: translateX(-50%);
-            background: #334155;
+            background: #1e293b;
             color: white;
-            padding: 12px 24px;
+            padding: 14px 28px;
             border-radius: 50px;
             opacity: 0;
-            transition: opacity 0.3s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             pointer-events: none;
             z-index: 100;
+            font-weight: 500;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 640px) {
+            .sheet-container { border-radius: 0; }
+            .section { padding: 25px; }
+            .info-grid { padding: 25px; }
+            .header { padding: 40px 15px; }
+            .rating-point { width: 42px; height: 42px; font-size: 0.95rem; }
         }
 
         @media print {
             body { background: white; padding: 0; }
-            .sheet-container { box-shadow: none; border: 1px solid #eee; }
+            .sheet-container { box-shadow: none; border: 1px solid #eee; border-radius: 0; }
             .header { background: #0ea5e9 !important; -webkit-print-color-adjust: exact; }
             .btn-group, .action-btn { display: none; }
+            .rating-point.selected { background: #0ea5e9 !important; -webkit-print-color-adjust: exact; }
         }
     </style>
 </head>
@@ -249,48 +284,46 @@
 
     <div class="sheet-container">
         <!-- ヘッダー -->
-        <div class="header">
+        <header class="header">
             <div class="btn-group">
                 <button class="nav-btn" onclick="saveData()">保存</button>
                 <button class="nav-btn" onclick="clearAll()">リセット</button>
             </div>
-            <h1 class="text-3xl font-bold mb-2">紡ごう！あなただけの東海大相模ストーリー</h1>
-            <p class="opacity-90 font-medium italic">授業用・面接評価アプリケーション</p>
-        </div>
+            <h1 class="text-3xl font-bold mb-3 tracking-tight">紡ごう！あなただけの東海大相模ストーリー</h1>
+            <p class="opacity-90 font-medium text-lg">面接評価・フィードバックシート</p>
+        </header>
 
-        <!-- 基本情報 -->
-        <div class="info-grid">
+        <!-- 基本情報入力エリア -->
+        <section class="info-grid">
             <div class="input-group">
-                <label>実施日</label>
+                <label for="evalDate">実施日</label>
                 <input type="date" id="evalDate">
             </div>
             <div class="input-group">
-                <label>クラス</label>
+                <label for="classNumber">クラス</label>
                 <select id="classNumber">
                     <option value="">選択してください</option>
-                    <!-- JSで生成 -->
                 </select>
             </div>
             <div class="input-group">
-                <label>出席番号</label>
+                <label for="attendanceNumber">出席番号</label>
                 <select id="attendanceNumber">
                     <option value="">選択してください</option>
-                    <!-- JSで生成 -->
                 </select>
             </div>
             <div class="input-group">
-                <label>評価対象者氏名</label>
+                <label for="studentName">評価対象者氏名</label>
                 <input type="text" id="studentName" placeholder="氏名を記入">
             </div>
             <div class="input-group">
-                <label>評価者（校長先生）</label>
+                <label for="evaluatorName">評価者（校長先生）</label>
                 <input type="text" id="evaluatorName" placeholder="お名前を記入">
             </div>
-        </div>
+        </section>
 
         <!-- 評価項目1 -->
-        <div class="section" data-item="1">
-            <div class="section-title">1. 東海大相模での経験を盛り込んでいるか</div>
+        <section class="section" data-item="1">
+            <h2 class="section-title">1. 東海大相模での経験を盛り込んでいるか</h2>
             <p class="description">学校生活、行事、部活動、学習など、東海大相模ならではの具体的なエピソードが自分の言葉で語られているかを評価します。</p>
             
             <div class="rating-line">
@@ -305,11 +338,11 @@
                 <span>標準</span>
                 <span>大変優れている</span>
             </div>
-        </div>
+        </section>
 
         <!-- 評価項目2 -->
-        <div class="section" data-item="2">
-            <div class="section-title">2. 東海大相模での経験に基づき将来のビジョンは明確か</div>
+        <section class="section" data-item="2">
+            <h2 class="section-title">2. 東海大相模での経験に基づき将来のビジョンは明確か</h2>
             <p class="description">過去の経験がどのように将来の目標や夢、志に繋がっているか。その一貫性と明確さを評価します。</p>
             
             <div class="rating-line">
@@ -324,11 +357,11 @@
                 <span>標準</span>
                 <span>大変優れている</span>
             </div>
-        </div>
+        </section>
 
         <!-- 評価項目3 -->
-        <div class="section" data-item="3">
-            <div class="section-title">3. プレゼンテーション能力</div>
+        <section class="section" data-item="3">
+            <h2 class="section-title">3. プレゼンテーション能力</h2>
             <p class="description">声の大きさ、言葉遣いの適切さに加え、「伝えたい！」という強い気持ちや熱意が感じられるかを総合的に評価します。</p>
             
             <div class="rating-line">
@@ -343,31 +376,40 @@
                 <span>標準</span>
                 <span>大変優れている</span>
             </div>
-        </div>
+        </section>
 
-        <!-- 総評 -->
-        <div class="message-area p-8">
-            <div class="section-title">校長先生からのメッセージ・総評</div>
+        <!-- メッセージ・総評エリア -->
+        <section class="p-10">
+            <h2 class="section-title">校長先生からのメッセージ・総評</h2>
             <textarea id="comment" class="textarea-input" placeholder="生徒の強みや、これからの活躍に期待することを温かい言葉で記入してください。"></textarea>
-        </div>
+        </section>
 
         <!-- フッター/アクション -->
-        <div class="footer">
-            <div class="total-score text-xl" id="totalScoreContainer">
+        <footer class="footer">
+            <div class="total-score" id="totalScoreContainer">
                 合計：<span id="totalScore">0</span> / 15 点
             </div>
-            <button class="action-btn" onclick="copyToClipboard()">結果をテキストでコピー</button>
-        </div>
+            <button class="action-btn" onclick="copyToClipboard()">
+                結果をテキストでコピー
+            </button>
+        </footer>
     </div>
 
+    <!-- トースト通知 -->
     <div id="toast">保存しました</div>
 
     <script>
         let scores = { 1: 0, 2: 0, 3: 0 };
 
-        // プルダウンの動的生成と初期化
+        // アプリケーションの初期化
         window.onload = () => {
-            // クラスの選択肢生成 (1-12組)
+            initDropdowns();
+            initDate();
+            loadSavedData();
+        };
+
+        // クラスと出席番号のプルダウン生成
+        function initDropdowns() {
             const classSelect = document.getElementById('classNumber');
             for(let i = 1; i <= 12; i++) {
                 const opt = document.createElement('option');
@@ -376,7 +418,6 @@
                 classSelect.add(opt);
             }
 
-            // 出席番号の選択肢生成 (1-50番)
             const attendanceSelect = document.getElementById('attendanceNumber');
             for(let i = 1; i <= 50; i++) {
                 const opt = document.createElement('option');
@@ -384,30 +425,28 @@
                 opt.text = `${i}番`;
                 attendanceSelect.add(opt);
             }
+        }
 
-            // 日付の初期値
-            const savedDate = new Date().toISOString().split('T')[0];
-            document.getElementById('evalDate').value = savedDate;
+        // 今日の日付をセット
+        function initDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('evalDate').value = today;
+        }
 
-            loadSavedData();
-        };
-
+        // 評価の選択（トグル対応）
         function selectScore(itemNum, score) {
             const section = document.querySelector(`.section[data-item="${itemNum}"]`);
             const points = section.querySelectorAll('.rating-point');
             const targetPoint = points[score - 1];
 
-            // すでに選択されているものをもう一度押したかチェック
             const isAlreadySelected = targetPoint.classList.contains('selected');
 
-            // 一旦すべての選択を解除
+            // すべて解除
             points.forEach(p => p.classList.remove('selected'));
 
             if (isAlreadySelected) {
-                // すでに選択されていた場合は、未選択(0)にする
                 scores[itemNum] = 0;
             } else {
-                // 新しく選択された場合は、その点数をセット
                 targetPoint.classList.add('selected');
                 scores[itemNum] = score;
             }
@@ -415,14 +454,13 @@
             updateTotal();
         }
 
+        // 合計点の更新
         function updateTotal() {
             const total = scores[1] + scores[2] + scores[3];
             document.getElementById('totalScore').innerText = total;
-            const container = document.getElementById('totalScoreContainer');
-            container.classList.add('updated');
-            setTimeout(() => container.classList.remove('updated'), 300);
         }
 
+        // 全リセット
         function clearAll() {
             if(!confirm("入力をすべてリセットしてもよろしいですか？")) return;
             scores = { 1: 0, 2: 0, 3: 0 };
@@ -436,6 +474,7 @@
             showToast("リセットしました");
         }
 
+        // データのローカル保存
         function saveData() {
             const data = {
                 scores,
@@ -450,6 +489,7 @@
             showToast("ブラウザに保存しました");
         }
 
+        // 保存データの復元
         function loadSavedData() {
             const raw = localStorage.getItem('sagami_app_data');
             if (!raw) return;
@@ -460,9 +500,11 @@
                     const score = data.scores[itemNum];
                     if (score > 0) {
                         const section = document.querySelector(`.section[data-item="${itemNum}"]`);
-                        const points = section.querySelectorAll('.rating-point');
-                        points[score - 1].classList.add('selected');
-                        scores[itemNum] = score;
+                        if (section) {
+                            const points = section.querySelectorAll('.rating-point');
+                            if (points[score - 1]) points[score - 1].classList.add('selected');
+                            scores[itemNum] = score;
+                        }
                     }
                 });
             }
@@ -475,23 +517,25 @@
             updateTotal();
         }
 
+        // 結果をクリップボードにコピー
         function copyToClipboard() {
             const total = scores[1] + scores[2] + scores[3];
             const cls = document.getElementById('classNumber').value;
             const att = document.getElementById('attendanceNumber').value;
+            const name = document.getElementById('studentName').value;
             const text = `
-【面接評価結果】
-日時: ${document.getElementById('evalDate').value}
-対象: ${cls} ${att} ${document.getElementById('studentName').value}
-評価者: ${document.getElementById('evaluatorName').value}
----------------------------
-1. 経験の盛り込み: ${scores[1]}点
-2. 将来のビジョン: ${scores[2]}点
-3. 表現力・熱意: ${scores[3]}点
+【面接評価結果 - 東海大相模ストーリー】
+実施日: ${document.getElementById('evalDate').value}
+対象: ${cls || '--組'} ${att || '--番'} ${name || '氏名未記入'}
+評価者: ${document.getElementById('evaluatorName').value || '未記入'}
+------------------------------------------
+1. 経験の盛り込み: ${scores[1]} / 5点
+2. 将来のビジョン: ${scores[2]} / 5点
+3. 表現力・熱意  : ${scores[3]} / 5点
 合計得点: ${total} / 15点
----------------------------
-【校長先生からのメッセージ】
-${document.getElementById('comment').value}
+------------------------------------------
+【メッセージ・総評】
+${document.getElementById('comment').value || '特になし'}
             `.trim();
 
             const temp = document.createElement('textarea');
@@ -503,11 +547,16 @@ ${document.getElementById('comment').value}
             showToast("クリップボードにコピーしました");
         }
 
+        // 通知の表示
         function showToast(msg) {
             const toast = document.getElementById('toast');
             toast.innerText = msg;
             toast.style.opacity = '1';
-            setTimeout(() => toast.style.opacity = '0', 2000);
+            toast.style.bottom = '40px';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.bottom = '30px';
+            }, 2500);
         }
     </script>
 </body>
